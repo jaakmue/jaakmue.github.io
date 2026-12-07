@@ -42,6 +42,47 @@ input:focus,select:focus,textarea:focus{border-color:var(--dim)}
 .langsw button.on{opacity:1;background:var(--panel2)}
 .flag{display:block;width:1.6rem;height:1.07rem;border-radius:2px}
 .only-mobile{display:none}
+/* Menü */
+.menubtn{position:relative;flex-shrink:0;width:2.2rem;height:2.2rem;margin-left:-.35rem;border-radius:.35rem}
+.menubtn:hover{background:var(--panel2)}
+.menubtn span{position:absolute;left:.5rem;right:.5rem;height:2px;border-radius:2px;background:var(--strong);transition:transform .22s ease,opacity .15s,top .22s ease}
+.menubtn span:nth-child(1){top:.68rem}
+.menubtn span:nth-child(2){top:calc(50% - 1px)}
+.menubtn span:nth-child(3){top:calc(100% - .68rem - 2px)}
+body.menu-open .menubtn span:nth-child(1){top:calc(50% - 1px);transform:rotate(45deg)}
+body.menu-open .menubtn span:nth-child(2){opacity:0}
+body.menu-open .menubtn span:nth-child(3){top:calc(50% - 1px);transform:rotate(-45deg)}
+.drawer{position:fixed;top:var(--hdr);left:0;bottom:0;z-index:40;width:min(20rem,86vw);overflow:auto;padding:.9rem .7rem;background:var(--panel);border-right:1px solid var(--line);transform:translateX(-100%);visibility:hidden;transition:transform .24s ease,visibility 0s linear .24s}
+body.menu-open .drawer{transform:none;visibility:visible;transition:transform .24s ease,visibility 0s}
+.scrim{position:fixed;left:0;right:0;bottom:0;top:var(--hdr);z-index:35;background:rgba(10,10,12,.55)}
+.dr-item{display:flex;align-items:center;gap:.75rem;width:100%;padding:.75rem .85rem;border-radius:.45rem;font-size:1.07rem;color:var(--fg);text-align:left}
+.dr-item svg{flex-shrink:0;width:1.2rem;height:1.2rem;color:var(--dim)}
+.dr-item:hover{background:var(--panel2)}
+.dr-item.on{background:var(--panel2);color:var(--strong)}
+.dr-item.on svg{color:var(--strong)}
+.dr-sec{padding:1.1rem .85rem .35rem;font-size:.75rem;letter-spacing:.8px;text-transform:uppercase;color:var(--dim)}
+.badge{margin-left:auto;padding:0 .4rem;border:1px solid var(--line);border-radius:.3rem;font-size:.72rem;color:var(--dim)}
+/* Werkzeug-Seiten */
+.ptitle{margin:0 0 .4rem;font:600 2.1rem/1.15 Georgia,"Times New Roman",serif;color:var(--strong)}
+.lead{margin:0 0 1.6rem;color:var(--dim);font-size:1.02rem}
+.notice{display:flex;flex-wrap:wrap;align-items:center;gap:.8rem 1rem;padding:1rem 1.2rem;border-radius:.6rem;background:var(--panel);font-size:1.02rem}
+.notice .btn{margin-left:auto}
+.xform{display:flex;gap:.5rem;flex-wrap:wrap}
+.xform input{flex:1;min-width:14rem;padding:.6rem .8rem;font-size:1rem}
+.xform .btn{padding:.6rem 1.1rem;font-size:1rem}
+.xout{margin-top:1.4rem}
+.xout .err{font-size:1rem}
+.xtext{margin:0 0 1rem;color:var(--dim)}
+.xitem{display:flex;gap:1.1rem;align-items:flex-start;padding:1rem;border-radius:.6rem;background:var(--panel);margin-bottom:.8rem}
+.xitem img{width:11rem;max-width:38%;aspect-ratio:16/9;object-fit:cover;border-radius:.4rem;background:var(--panel2)}
+.xitem .xi{flex:1;min-width:0}
+.xitem .xm{color:var(--dim);font-size:.9rem;margin-bottom:.6rem}
+.xq{display:flex;flex-wrap:wrap;gap:.45rem}
+.xq a.btn,.xq a.btn:visited{color:var(--fg)}
+.xq a.btn.primary,.xq a.btn.primary:visited{color:var(--bg)}
+.xq a.btn:hover{text-decoration:none}
+.spin{display:inline-block;width:1rem;height:1rem;margin-right:.5rem;vertical-align:-.15rem;border:2px solid var(--line);border-top-color:var(--fg);border-radius:50%;animation:sp .8s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
 
 /* Admin bar */
 .adminbar{display:flex;align-items:center;gap:0.5714rem;padding:0.4286rem 1rem;background:var(--panel);border-bottom:1px solid var(--line);font-size:0.9286rem}
@@ -205,6 +246,9 @@ textarea{resize:vertical;min-height:3.7143rem}
   #q{min-width:5rem}
   .count,.hide-m{display:none}
   .only-mobile{display:inline-block}
+  .xitem{flex-direction:column}
+  .xitem img{width:100%;max-width:none}
+  .ptitle{font-size:1.7rem}
   .wrap{grid-template-columns:1fr}
   aside{display:none;position:static;max-height:none;border-right:0;border-bottom:1px solid var(--line)}
   aside.open{display:block}
@@ -225,12 +269,15 @@ textarea{resize:vertical;min-height:3.7143rem}
 </head>
 <body>
 <header class="top">
+  <button class="menubtn" id="menuBtn" data-act="menu" aria-controls="drawer" aria-expanded="false"><span></span><span></span><span></span></button>
   <div class="brand"><h1 id="siteName" data-act="home" role="link" tabindex="0">Fundus</h1></div>
   <input id="q" type="search" autocomplete="off">
   <div class="langsw" role="group" aria-label="Language">
     <button data-act="ui" data-id="de" title="Deutsch" aria-label="Deutsch"><svg class="flag" viewBox="0 0 5 3" aria-hidden="true"><rect width="5" height="1" fill="#000"/><rect y="1" width="5" height="1" fill="#DD0000"/><rect y="2" width="5" height="1" fill="#FFCE00"/></svg></button><button data-act="ui" data-id="en" title="English" aria-label="English"><svg class="flag" viewBox="0 0 60 30" aria-hidden="true"><clipPath id="ukc"><path d="M30,15 h30 v15 z v15 h-30 z h-30 v-15 z v-15 h30 z"/></clipPath><rect width="60" height="30" fill="#012169"/><path d="M0,0 L60,30 M60,0 L0,30" stroke="#fff" stroke-width="6"/><path d="M0,0 L60,30 M60,0 L0,30" clip-path="url(#ukc)" stroke="#C8102E" stroke-width="4"/><path d="M30,0 v30 M0,15 h60" stroke="#fff" stroke-width="10"/><path d="M30,0 v30 M0,15 h60" stroke="#C8102E" stroke-width="6"/></svg></button>
   </div>
 </header>
+<nav class="drawer" id="drawer" aria-hidden="true"></nav>
+<div class="scrim" id="scrim" data-act="menu-close" hidden></div>
 <div class="adminbar" id="adminbar" hidden>
   <span class="who" id="adminWho"></span>
   <button class="btn primary" data-act="add" id="addBtn"></button>
@@ -289,7 +336,13 @@ const T = {
     needTitle: 'Bitte einen Titel eingeben.', badUrl: 'Der Link muss mit http:// oder https:// beginnen.',
     confirmDel: t => `„${t}“ wirklich löschen?`,
     saving: 'Speichere …', saved: 'Gespeichert. Für alle Besucher in ca. 1 Minute sichtbar.',
-    mTitle: 'Verwalten', mSite: 'Seitenname', mTypes: 'Typen', mLangs: 'Sprachen', mGroups: 'Tag-Gruppen', mTags: 'Tags', mCols: 'Sammlungen',
+    mTitle: 'Verwalten', mSite: 'Seitenname', mGeneral: 'Allgemein', mWorker: 'Adresse des Download-Helfers (Cloudflare Worker)', mWorkerHint: 'z. B. https://fundus-helper.deinname.workers.dev – steht in der Anleitung.', badWorker: 'Die Helfer-Adresse muss mit https:// beginnen.',
+    menu: 'Menü', navRes: 'Ressourcensammlung', navTools: 'Werkzeuge', navX: 'Video-Downloader', adminOnly: 'Admin',
+    xTitle: 'Video-Downloader', xLead: 'Videos aus Beiträgen auf X herunterladen: Link einfügen, Qualität wählen.', xLocked: 'Nur für Admins verfügbar.', xLogin: 'Anmelden',
+    xNoWorker: 'Der Download-Helfer ist noch nicht eingerichtet. Folge der Anleitung und trage danach seine Adresse ein.', xSetWorker: 'Adresse eintragen',
+    xPh: 'Link zum Beitrag, z. B. https://x.com/…/status/…', xGo: 'Video suchen', xSearching: 'Suche Video …', xBest: 'beste Qualität', xVideo: 'Video', xGif: 'GIF',
+    xBadUrl: 'Das sieht nicht nach einem Link zu einem X-Beitrag aus. Er muss „/status/“ und eine Nummer enthalten.', xNoVideo: 'In diesem Beitrag wurde kein Video gefunden.', xAuth: 'Der Helfer akzeptiert deine Anmeldung nicht. Prüfe GITHUB_OWNER beim Helfer oder melde dich neu an.',
+    xUpstream: 'X hat keine Daten geliefert. Der Beitrag ist evtl. privat, gelöscht oder altersbeschränkt – oder X hat etwas geändert.', xNet: 'Der Helfer ist nicht erreichbar. Stimmt die Adresse unter Verwalten → Allgemein?', xServer: 'Fehler beim Helfer:', xHint: 'Download-Links gelten 1 Stunde.', mTypes: 'Typen', mLangs: 'Sprachen', mGroups: 'Tag-Gruppen', mTags: 'Tags', mCols: 'Sammlungen',
     mDe: 'Deutsch', mEn: 'Englisch (optional)', mGroup: 'Gruppe', mUsed: 'genutzt', mDescDe: 'Beschreibung Deutsch (optional)', mDescEn: 'Beschreibung Englisch (optional)', up: 'nach oben', down: 'nach unten', allCols: '← Startseite', allRes: 'Alle Ressourcen', recs: 'Empfehlungen', browseAll: n => `Alle ${n} Ressourcen durchsuchen →`, arrange: 'Sammlung anordnen', arrHint: 'Mit ↑↓ verschieben. Im Auswahlfeld legst du fest, ob eine Ressource einzeln steht oder in einem Ordner liegt.', single: '— einzeln —', newFolder: '+ Neuer Ordner', folderDe: 'Ordnername', folderEn: 'Englisch (optional)', folderDefault: 'Ordner', unfold: 'Ordner auflösen (Ressourcen bleiben erhalten)', emptyFolder: 'leer', emptyCol: 'Diese Sammlung ist noch leer.', mAdd: '+ hinzufügen', mFilter: 'Filtern …',
     mInUse: n => `Wird ${n}× verwendet. Trotzdem löschen? Die Zuordnungen werden entfernt.`,
     mGroupInUse: n => `Diese Gruppe enthält ${n} Tags. Trotzdem löschen? Die Tags bleiben erhalten, nur ohne Gruppe.`,
@@ -320,7 +373,13 @@ const T = {
     needTitle: 'Please enter a title.', badUrl: 'The link must start with http:// or https://.',
     confirmDel: t => `Really delete “${t}”?`,
     saving: 'Saving …', saved: 'Saved. Visible to all visitors in about 1 minute.',
-    mTitle: 'Manage', mSite: 'Site name', mTypes: 'Types', mLangs: 'Languages', mGroups: 'Tag groups', mTags: 'Tags', mCols: 'Collections',
+    mTitle: 'Manage', mSite: 'Site name', mGeneral: 'General', mWorker: 'Download helper address (Cloudflare Worker)', mWorkerHint: 'e.g. https://fundus-helper.yourname.workers.dev – see the guide.', badWorker: 'The helper address must start with https://.',
+    menu: 'Menu', navRes: 'Resource collection', navTools: 'Tools', navX: 'Video downloader', adminOnly: 'Admin',
+    xTitle: 'Video downloader', xLead: 'Download videos from posts on X: paste the link, pick a quality.', xLocked: 'Available to admins only.', xLogin: 'Log in',
+    xNoWorker: 'The download helper is not set up yet. Follow the guide, then enter its address.', xSetWorker: 'Enter address',
+    xPh: 'Link to the post, e.g. https://x.com/…/status/…', xGo: 'Find video', xSearching: 'Looking for the video …', xBest: 'best quality', xVideo: 'Video', xGif: 'GIF',
+    xBadUrl: 'That does not look like a link to an X post. It must contain “/status/” and a number.', xNoVideo: 'No video was found in this post.', xAuth: 'The helper does not accept your login. Check GITHUB_OWNER in the helper or log in again.',
+    xUpstream: 'X returned no data. The post may be private, deleted or age-restricted – or X changed something.', xNet: 'The helper cannot be reached. Is the address under Manage → General correct?', xServer: 'Helper error:', xHint: 'Download links are valid for 1 hour.', mTypes: 'Types', mLangs: 'Languages', mGroups: 'Tag groups', mTags: 'Tags', mCols: 'Collections',
     mDe: 'German', mEn: 'English (optional)', mGroup: 'Group', mUsed: 'used', mDescDe: 'Description German (optional)', mDescEn: 'Description English (optional)', up: 'move up', down: 'move down', allCols: '← Home', allRes: 'All resources', recs: 'Recommendations', browseAll: n => `Browse all ${n} resources →`, arrange: 'Arrange collection', arrHint: 'Move with ↑↓. Use the dropdown to choose whether a resource stands alone or sits in a folder.', single: '— standalone —', newFolder: '+ New folder', folderDe: 'Folder name (German)', folderEn: 'English (optional)', folderDefault: 'Folder', unfold: 'Dissolve folder (resources are kept)', emptyFolder: 'empty', emptyCol: 'This collection is still empty.', mAdd: '+ add', mFilter: 'Filter …',
     mInUse: n => `Used ${n}×. Delete anyway? The assignments will be removed.`,
     mGroupInUse: n => `This group contains ${n} tags. Delete anyway? The tags are kept, just without a group.`,
@@ -339,7 +398,9 @@ const S = {
   f: { q: '', types: new Set(), col: '', langs: new Set(), tags: new Set(), author: '', fav: false, sort: 'added' },
   tagFilter: '',
   busy: false,
-  view: 'home',        // 'home' | 'all' (Archiv); Sammlung über f.col
+  view: 'home',
+  tool: '',            // '' = Ressourcensammlung, 'x' = Video-Downloader
+  xdl: { url: '', loading: false, error: '', result: null },        // 'home' | 'all' (Archiv); Sammlung über f.col
   openFolders: new Set(),
   lastKey: null,
 };
@@ -384,11 +445,13 @@ function readUrl() {
   f.fav = p.get('fav') === '1';
   f.sort = T.de.sort[p.get('sort')] ? p.get('sort') : 'added';
   S.view = p.get('view') === 'all' ? 'all' : 'home';
+  S.tool = p.get('tool') === 'x' ? 'x' : '';
 }
-function currentView() { return S.f.col ? 'col' : (S.view === 'all' || otherFilters()) ? 'all' : 'home'; }
-function viewKey() { const v = currentView(); return v === 'col' ? 'col:' + S.f.col : v; }
+function currentView() { return S.tool ? 'tool' : S.f.col ? 'col' : (S.view === 'all' || otherFilters()) ? 'all' : 'home'; }
+function viewKey() { const v = currentView(); return v === 'col' ? 'col:' + S.f.col : v === 'tool' ? 'tool:' + S.tool : v; }
 function writeUrl() {
   const f = S.f, p = new URLSearchParams();
+  if (S.tool) p.set('tool', S.tool); else {
   if (f.q) p.set('q', f.q);
   if (f.types.size) p.set('type', [...f.types].join(','));
   if (f.col) p.set('col', f.col);
@@ -398,6 +461,7 @@ function writeUrl() {
   if (f.fav) p.set('fav', '1');
   if (f.sort !== 'added') p.set('sort', f.sort);
   if (currentView() === 'all' && !otherFilters()) p.set('view', 'all');
+  }
   const qs = p.toString().replace(/%2C/g, ',');
   const url = location.pathname + (qs ? '?' + qs : '') + location.hash, key = viewKey();
   try {
@@ -612,7 +676,8 @@ function render() {
   if (!S.data) return;
   const v = currentView();
   renderStatic();
-  document.body.classList.remove('v-home', 'v-col', 'v-all');
+  document.body.classList.remove('v-home', 'v-col', 'v-all', 'v-tool');
+  renderDrawer();
   document.body.classList.add('v-' + v);
   $('#archive').hidden = v !== 'all';
   $('#page').hidden = v === 'all';
@@ -623,10 +688,79 @@ function render() {
     $('#list').innerHTML = list.length ? list.map(r => renderRow(r)).join('') : `<div class="empty">${esc(t().noResults)}</div>`;
     $('#page').innerHTML = '';
   } else {
-    $('#page').innerHTML = v === 'col' ? renderCollection() : renderHome();
+    $('#page').innerHTML = v === 'tool' ? renderXdl() : v === 'col' ? renderCollection() : renderHome();
     $('#list').innerHTML = '';
   }
   writeUrl();
+}
+
+/* ---------- Menü ---------- */
+const ICONS = {
+  res: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5V5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M8 7h7M8 11h5"/></svg>',
+  x: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>',
+};
+function renderDrawer() {
+  const L = t(), v = currentView();
+  $('#menuBtn').setAttribute('aria-label', L.menu);
+  $('#drawer').innerHTML =
+    `<button class="dr-item ${v !== 'tool' ? 'on' : ''}" data-act="nav" data-id="res">${ICONS.res}<span>${esc(L.navRes)}</span></button>` +
+    `<div class="dr-sec">${esc(L.navTools)}</div>` +
+    `<button class="dr-item ${S.tool === 'x' ? 'on' : ''}" data-act="nav" data-id="x">${ICONS.x}<span>${esc(L.navX)}</span>${S.admin ? '' : `<span class="badge">${esc(L.adminOnly)}</span>`}</button>`;
+}
+function setMenu(open) {
+  document.body.classList.toggle('menu-open', open);
+  $('#scrim').hidden = !open;
+  $('#menuBtn').setAttribute('aria-expanded', String(open));
+  $('#drawer').setAttribute('aria-hidden', String(!open));
+}
+
+/* ---------- Video-Downloader (X) ---------- */
+function workerBase() { return String((S.data && S.data.workerUrl) || '').trim().replace(/\/+$/, ''); }
+function renderXdl() {
+  const L = t();
+  let h = `<h2 class="ptitle">${esc(L.xTitle)}</h2><p class="lead">${esc(L.xLead)}</p>`;
+  if (!S.admin) h += `<div class="notice"><span>🔒 ${esc(L.xLocked)}</span><button class="btn" data-act="admin-open">${esc(L.xLogin)}</button></div>`;
+  else if (!workerBase()) h += `<div class="notice"><span>${esc(L.xNoWorker)}</span><button class="btn" data-act="manage-site">${esc(L.xSetWorker)}</button></div>`;
+  else h += `<form class="xform" id="xForm" autocomplete="off"><input id="xUrl" type="url" inputmode="url" placeholder="${esc(L.xPh)}" value="${esc(S.xdl.url)}"><button class="btn primary" type="submit">${esc(L.xGo)}</button></form><div class="xout" id="xOut">${xOutHtml()}</div>`;
+  return `<div class="page">${h}</div>`;
+}
+function fmtDur(ms) { if (!ms) return ''; const s = Math.round(ms / 1000); return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`; }
+function xOutHtml() {
+  const L = t(), X = S.xdl;
+  if (X.loading) return `<p><span class="spin"></span>${esc(L.xSearching)}</p>`;
+  if (X.error) return `<p class="err">${esc(X.error)}</p>`;
+  const r = X.result; if (!r) return '';
+  const text = (r.text || '').length > 220 ? r.text.slice(0, 220) + ' …' : (r.text || '');
+  let h = text ? `<p class="xtext">${r.handle ? '@' + esc(r.handle) + ': ' : ''}${esc(text)}</p>` : '';
+  h += r.items.map((it, i) => {
+    const meta = [it.type === 'gif' ? L.xGif : L.xVideo + (r.items.length > 1 ? ` ${i + 1}/${r.items.length}` : ''), fmtDur(it.duration)].filter(Boolean).join(' · ');
+    const thumb = /^https:\/\//.test(it.thumb || '') ? `<img src="${esc(it.thumb)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.visibility='hidden'">` : '';
+    const btns = it.variants.map((v, j) => {
+      const label = (v.res ? v.res.replace('x', '×') : (v.bitrate ? Math.round(v.bitrate / 1000) + ' kbit/s' : 'MP4')) + (j === 0 && it.variants.length > 1 ? ` · ${L.xBest}` : '');
+      return /^https:\/\//.test(v.dl || '') ? `<a class="btn ${j === 0 ? 'primary' : ''}" href="${esc(v.dl)}" rel="noopener noreferrer">⤓ ${esc(label)}</a>` : '';
+    }).join('');
+    return `<div class="xitem">${thumb}<div class="xi"><div class="xm">${esc(meta)}</div><div class="xq">${btns}</div></div></div>`;
+  }).join('');
+  return h + `<p class="hint" style="margin-top:.6rem">${esc(L.xHint)}</p>`;
+}
+function updateXOut() { const el = $('#xOut'); if (el) el.innerHTML = xOutHtml(); }
+async function xSearch() {
+  const L = t(), url = ($('#xUrl').value || '').trim();
+  S.xdl.url = url;
+  if (!/\/status(?:es)?\/\d{5,}/i.test(url) && !/^\d{5,25}$/.test(url)) { Object.assign(S.xdl, { error: L.xBadUrl, result: null }); updateXOut(); return; }
+  Object.assign(S.xdl, { loading: true, error: '', result: null }); updateXOut();
+  try {
+    let r;
+    try { r = await fetch(`${workerBase()}/x?url=${encodeURIComponent(url)}`, { headers: { Authorization: `Bearer ${adminCfg().token}` }, cache: 'no-store' }); }
+    catch (e) { throw new Error(L.xNet); }
+    let j = {}; try { j = await r.json(); } catch (e) { }
+    if (!r.ok) {
+      const map = { auth: L.xAuth, bad_url: L.xBadUrl, no_video: L.xNoVideo, upstream: L.xUpstream };
+      throw new Error(map[j.error] || `${L.xServer} ${j.message || j.error || r.status}`);
+    }
+    S.xdl.result = j;
+  } catch (e) { S.xdl.error = e.message; }
+  S.xdl.loading = false; updateXOut();
 }
 
 /* ---------- Toast ---------- */
@@ -929,8 +1063,8 @@ async function saveArrange() {
 const MTABS = ['site', 'types', 'languages', 'tagGroups', 'tags', 'collections'];
 function openManage(tab = 'types') {
   const d = S.data;
-  MODAL = { kind: 'manage', tab, filter: '', draft: structuredClone({ siteName: d.siteName, types: d.types, languages: d.languages, tagGroups: d.tagGroups, tags: d.tags, collections: d.collections }) };
-  MODAL.orig = { siteName: d.siteName };
+  MODAL = { kind: 'manage', tab, filter: '', draft: structuredClone({ siteName: d.siteName, workerUrl: d.workerUrl || '', types: d.types, languages: d.languages, tagGroups: d.tagGroups, tags: d.tags, collections: d.collections }) };
+  MODAL.orig = { siteName: d.siteName, workerUrl: d.workerUrl || '' };
   for (const k of MTABS.slice(1)) MODAL.orig[k] = new Set(d[k].map(x => x.id));
   openModal(`<div id="manageBody"></div>`); $('#modal').classList.add('wide');
   renderManage();
@@ -946,10 +1080,11 @@ function usage(kind, id) {
 }
 function renderManage() {
   const L = t(), M = MODAL, D = M.draft;
-  const label = { site: L.mSite, types: L.mTypes, languages: L.mLangs, tagGroups: L.mGroups, tags: L.mTags, collections: L.mCols };
+  const label = { site: L.mGeneral, types: L.mTypes, languages: L.mLangs, tagGroups: L.mGroups, tags: L.mTags, collections: L.mCols };
   let h = `<h2>${esc(L.mTitle)}</h2><div class="tabs">` + MTABS.map(k => `<button type="button" class="${k === M.tab ? 'on' : ''}" data-act="mtab" data-id="${k}">${esc(label[k])}</button>`).join('') + `</div>`;
   if (M.tab === 'site') {
     h += `<label class="fld"><span>${esc(L.mSite)}</span><input data-m="siteName" value="${esc(D.siteName)}"></label>`;
+    h += `<label class="fld"><span>${esc(L.mWorker)}</span><input data-m="workerUrl" type="url" placeholder="https://…workers.dev" value="${esc(D.workerUrl || '')}"></label><p class="hint">${esc(L.mWorkerHint)}</p>`;
   } else {
     const isTags = M.tab === 'tags';
     const items = D[M.tab].map((x, i) => ({ x, i }));
@@ -977,6 +1112,8 @@ function renderManage() {
 }
 async function saveManage() {
   const D = MODAL.draft;
+  D.workerUrl = String(D.workerUrl || '').trim().replace(/\/+$/, '');
+  if (D.workerUrl && !/^https:\/\/[^\s/]+/i.test(D.workerUrl)) { const e = $('#mErr'); e.textContent = t().badWorker; e.hidden = false; return; }
   // IDs für neue Einträge vergeben, leere Einträge verwerfen
   for (const k of MTABS.slice(1)) {
     const taken = new Set(D[k].filter(x => !x._new).map(x => x.id));
@@ -992,6 +1129,7 @@ async function saveManage() {
   const O = MODAL.orig;
   const ok = await ghSave(d => {
     if (D.siteName !== O.siteName) d.siteName = D.siteName;
+    if (D.workerUrl !== O.workerUrl) { if (D.workerUrl) d.workerUrl = D.workerUrl; else delete d.workerUrl; }
     // Einträge, die inzwischen auf einem anderen Gerät hinzugekommen sind, bleiben erhalten
     for (const k of MTABS.slice(1)) {
       const mine = new Set(D[k].map(x => x.id));
@@ -1020,7 +1158,7 @@ async function saveManage() {
 /* ---------- Events ---------- */
 function toggleSet(set, id) { set.has(id) ? set.delete(id) : set.add(id); }
 function clearFilters() { Object.assign(S.f, { q: '', types: new Set(), langs: new Set(), tags: new Set(), author: '', fav: false }); }
-function toArchive() { const was = currentView(); S.f.col = ''; S.view = 'all'; render(); if (was !== 'all') window.scrollTo({ top: 0 }); }
+function toArchive() { const was = currentView(); S.tool = ''; S.f.col = ''; S.view = 'all'; render(); if (was !== 'all') window.scrollTo({ top: 0 }); }
 document.addEventListener('click', async e => {
   const el = e.target.closest('[data-act]');
   if (!el) return;
@@ -1029,9 +1167,13 @@ document.addEventListener('click', async e => {
     case 'type': toggleSet(f.types, id); toArchive(); return;
     case 'lang': toggleSet(f.langs, id); toArchive(); return;
     case 'tag': toggleSet(f.tags, id); toArchive(); return;
-    case 'col': clearFilters(); f.col = id; render(); window.scrollTo({ top: 0 }); return;
-    case 'home': clearFilters(); f.col = ''; S.view = 'home'; $('#q').value = ''; render(); window.scrollTo({ top: 0 }); return;
-    case 'archive': f.col = ''; S.view = 'all'; render(); window.scrollTo({ top: 0 }); return;
+    case 'menu': setMenu(!document.body.classList.contains('menu-open')); return;
+    case 'menu-close': setMenu(false); return;
+    case 'nav': setMenu(false); if (id === 'x') { S.tool = 'x'; } else { S.tool = ''; clearFilters(); f.col = ''; S.view = 'home'; $('#q').value = ''; } render(); window.scrollTo({ top: 0 }); return;
+    case 'manage-site': openManage('site'); return;
+    case 'col': S.tool = ''; clearFilters(); f.col = id; render(); window.scrollTo({ top: 0 }); return;
+    case 'home': S.tool = ''; clearFilters(); f.col = ''; S.view = 'home'; $('#q').value = ''; render(); window.scrollTo({ top: 0 }); return;
+    case 'archive': S.tool = ''; f.col = ''; S.view = 'all'; render(); window.scrollTo({ top: 0 }); return;
     case 'author': f.author = f.author === id ? '' : id; toArchive(); return;
     case 'fav': f.fav = !f.fav; toArchive(); return;
     case 'clear-q': f.q = ''; $('#q').value = ''; break;
@@ -1115,17 +1257,20 @@ document.addEventListener('submit', e => {
   e.preventDefault();
   if (e.target.id === 'loginForm') doLogin(e.target);
   if (e.target.id === 'resForm') saveRes(e.target);
+  if (e.target.id === 'xForm') xSearch();
 });
 
 document.addEventListener('input', e => {
   const el = e.target;
-  if (el.id === 'q') { clearTimeout(el._t); el._t = setTimeout(() => { S.f.q = el.value; S.f.col = ''; S.view = 'all'; render(); }, 150); }
+  if (el.id === 'q') { clearTimeout(el._t); el._t = setTimeout(() => { S.f.q = el.value; S.tool = ''; S.f.col = ''; S.view = 'all'; render(); }, 150); }
   else if (el.id === 'tagFilter') { S.tagFilter = el.value; applyTagFilter(); }
   else if (el.id === 'tagInput') { MODAL.hi = 0; renderSugg(); }
+  else if (el.id === 'xUrl') { S.xdl.url = el.value; }
   else if (el.id === 'mFilter') { MODAL.filter = el.value; const pos = el.selectionStart; renderManage(); const n = $('#mFilter'); n.focus(); n.setSelectionRange(pos, pos); }
   else if (MODAL && MODAL.kind === 'arrange' && el.dataset.k) { MODAL.draft[Number(el.dataset.i)][el.dataset.k] = el.value; }
   else if (MODAL && MODAL.kind === 'manage') {
     if (el.dataset.m === 'siteName') MODAL.draft.siteName = el.value;
+    else if (el.dataset.m === 'workerUrl') MODAL.draft.workerUrl = el.value;
     else if (el.dataset.i !== undefined) MODAL.draft[MODAL.tab][Number(el.dataset.i)][el.dataset.k] = el.value;
   }
 });
@@ -1142,6 +1287,7 @@ document.addEventListener('focusin', e => { if (e.target.id === 'tagInput') rend
 document.addEventListener('mousedown', e => { if (e.target.closest('#sugg')) e.preventDefault(); }); // Fokus im Tag-Feld halten
 document.addEventListener('focusout', e => { if (e.target.id === 'tagInput') setTimeout(() => { const s = $('#sugg'); if (s && document.activeElement.id !== 'tagInput') s.hidden = true; }, 120); });
 document.addEventListener('keydown', e => {
+  if (e.key === 'Escape' && document.body.classList.contains('menu-open')) { setMenu(false); return; }
   if (e.key === 'Escape' && MODAL) { if (e.target.id === 'tagInput' && !$('#sugg').hidden) { $('#sugg').hidden = true; return; } closeModal(); return; }
   if (e.target.id === 'tagInput') {
     const btns = [...document.querySelectorAll('#sugg button')];
